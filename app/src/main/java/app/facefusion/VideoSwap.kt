@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
@@ -79,6 +80,7 @@ object VideoSwap {
                 transformer = Transformer.Builder(ctx)
                     .setEncoderFactory(encoder)
                     .setMuxerFactory(InAppMp4Muxer.Factory())
+                    .setMaxDelayBetweenMuxerSamplesMs(C.TIME_UNSET)
                     .setVideoMimeType(MimeTypes.VIDEO_H264)
                     .addListener(object : Transformer.Listener {
                         override fun onCompleted(composition: Composition, exportResult: ExportResult) {
