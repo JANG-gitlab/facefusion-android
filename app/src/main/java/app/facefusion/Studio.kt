@@ -3,6 +3,7 @@ package app.facefusion
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.media3.transformer.ExportException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -75,7 +76,7 @@ class Studio(private val ctx: Context, private val scope: CoroutineScope) {
                 message = "Annulé"
                 throw c
             } catch (e: Throwable) {
-                message = "Erreur : ${e.message}"
+                message = if (e is ExportException) "Erreur vidéo (${e.errorCodeName}) : ${generateSequence<Throwable>(e) { it.cause }.last().message}" else "Erreur : ${e.message}"
             } finally {
                 task = null
                 progress = null
